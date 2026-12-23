@@ -1,0 +1,14 @@
+# packages (Vercel/Render khud install karte hain)
+node_modules/
+# build output
+dist/
+# secrets
+.env
+.env.local
+# admin se upload hui files (sirf default photo repo me rahegi)
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/sanjay-photo.jpg
+# system files
+.DS_Store
+Thumbs.db

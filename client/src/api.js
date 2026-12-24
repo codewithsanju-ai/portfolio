@@ -15,7 +15,7 @@ async function parse(res) {
   let data = null;
   try { data = await res.json(); } catch { /* not json */ }
   if (!res.ok) {
-    const err = new Error((data && data.message) || 'Kuch galat ho gaya (' + res.status + ')');
+    const err = new Error((data && data.message) || 'Something went wrong (' + res.status + ')');
     err.status = res.status;
     throw err;
   }

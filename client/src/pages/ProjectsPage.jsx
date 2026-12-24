@@ -18,13 +18,13 @@ export default function ProjectsPage() {
       <div className="wrap">
         <div className="sec-head">
           <div><div className="kicker"><span className="line" />ALL PROJECTS</div><h1 className="h2">Everything I have built.</h1></div>
-          <div className="search"><Icon name="chart" size={16} /><input placeholder="Search project ya tool..." value={q} onChange={(e) => setQ(e.target.value)} /></div>
+          <div className="search"><Icon name="chart" size={16} /><input placeholder="Search projects or tools..." value={q} onChange={(e) => setQ(e.target.value)} /></div>
         </div>
         {items.length > 1 && <Filters items={items} value={cat} onChange={setCat} />}
         {loading ? <p className="muted center">Loading...</p> : (
           <motion.div className="pgrid" layout><AnimatePresence mode="popLayout">{shown.map((p, i) => <ProjectCard key={p._id} p={p} index={i} />)}</AnimatePresence></motion.div>
         )}
-        {!loading && shown.length === 0 && <p className="muted center">Koi project nahi mila.</p>}
+        {!loading && shown.length === 0 && <p className="muted center">No projects found.</p>}
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ import AdminMessages from './pages/admin/AdminMessages';
 
 function PublicLayout({ children }) {
   const { pathname, hash } = useLocation();
-  // /#contact jaise links par smooth scroll
+  // smooth scroll for links like /#contact
   useEffect(() => {
     if (!hash) return undefined;
     const t = setTimeout(() => { const el = document.getElementById(hash.slice(1)); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 120);
@@ -43,7 +43,7 @@ export default function App() {
         <Route path="profile" element={<AdminProfile />} />
         <Route path="messages" element={<AdminMessages />} />
       </Route>
-      <Route path="*" element={<PublicLayout><div className="section page-top wrap center"><h1 className="h2">404</h1><p className="muted">Ye page nahi mila.</p></div></PublicLayout>} />
+      <Route path="*" element={<PublicLayout><div className="section page-top wrap center"><h1 className="h2">404</h1><p className="muted">This page could not be found.</p></div></PublicLayout>} />
     </Routes>
   );
 }

@@ -16,7 +16,7 @@ export default function ProjectDetail() {
     api('/projects/' + slug).then(setP).catch(() => setMissing(true));
   }, [slug]);
 
-  if (missing) return <section className="section page-top"><div className="wrap center"><h2>Project nahi mila</h2><Link className="btn primary" to="/projects">Sab projects</Link></div></section>;
+  if (missing) return <section className="section page-top"><div className="wrap center"><h2>Project not found</h2><Link className="btn primary" to="/projects">All projects</Link></div></section>;
   if (!p) return <section className="section page-top"><div className="wrap center muted">Loading...</div></section>;
   const c = catOf(p.category);
   const shots = Array.from(new Set([p.image, ...(p.gallery || [])].filter(Boolean)));

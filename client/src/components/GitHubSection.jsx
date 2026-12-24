@@ -31,7 +31,7 @@ export default function GitHubSection() {
       <div className="wrap">
         <Reveal className="sec-head">
           <div><div className="kicker"><span className="line" />LIVE FROM GITHUB</div><h2>Fresh code, straight from my repos.</h2></div>
-          <p>Ye section seedha GitHub se live aata hai, naya repo banate hi yahan dikhne lagta hai.</p>
+          <p>This section loads live from GitHub, so new repos show up here automatically.</p>
         </Reveal>
         {user && (
           <Reveal className="gh-stats">
@@ -41,7 +41,7 @@ export default function GitHubSection() {
             <a className="btn primary" href={p.github || `https://github.com/${name}`} target="_blank" rel="noreferrer"><Icon name="github" size={16} /> Follow on GitHub</a>
           </Reveal>
         )}
-        {failed && <p className="muted center">GitHub abhi load nahi hua. <a className="link" href={p.github || `https://github.com/${name}`} target="_blank" rel="noreferrer">Seedha GitHub kholo</a></p>}
+        {failed && <p className="muted center">GitHub could not be loaded right now. <a className="link" href={p.github || `https://github.com/${name}`} target="_blank" rel="noreferrer">Open GitHub directly</a></p>}
         <div className="repo-grid">
           {(repos || []).map((r, i) => (
             <motion.a key={r.id} href={r.html_url} target="_blank" rel="noreferrer" className="repo" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}

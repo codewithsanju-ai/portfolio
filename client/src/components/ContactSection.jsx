@@ -23,9 +23,9 @@ export default function ContactSection() {
   const submit = async (e) => {
     e.preventDefault();
     const er = {};
-    if (!f.name.trim()) er.name = 'Naam likhiye';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) er.email = 'Sahi email likhiye';
-    if (f.message.trim().length < 10) er.message = 'Thoda aur detail likhiye (10+ characters)';
+    if (!f.name.trim()) er.name = 'Please enter your name';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) er.email = 'Please enter a valid email';
+    if (f.message.trim().length < 10) er.message = 'Please add a few more details (10+ characters)';
     setErr(er); setServerErr('');
     if (Object.keys(er).length) return;
     setState('sending');
@@ -50,7 +50,7 @@ export default function ContactSection() {
         <Reveal className="center">
           <div className="kicker c"><span className="line" />CONTACT<span className="line" /></div>
           <h2 className="big">Let&apos;s build something <span className="accent">worth showing.</span></h2>
-          <p className="muted lead-c">Dashboard, Python analysis ya web app, bas batao kya chahiye. Main jaldi se jaldi reply karunga.</p>
+          <p className="muted lead-c">Dashboard, Python analysis or a web app, just tell me what you need. I will reply as soon as I can.</p>
         </Reveal>
 
         <div className="contact-grid">
@@ -73,9 +73,9 @@ export default function ContactSection() {
                 {state === 'done' ? (
                   <motion.div key="done" className="sent" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
                     <motion.div className="tick" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200 }}><Icon name="check" size={40} stroke={3} /></motion.div>
-                    <h3>Message mil gaya!</h3>
-                    <p className="muted">Shukriya. Main jaldi hi aapko reply karunga.</p>
-                    <button className="btn ghost" onClick={() => setState('idle')}>Ek aur message bhejo</button>
+                    <h3>Message received!</h3>
+                    <p className="muted">Thank you. I will get back to you soon.</p>
+                    <button className="btn ghost" onClick={() => setState('idle')}>Send another message</button>
                   </motion.div>
                 ) : (
                   <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -88,7 +88,7 @@ export default function ContactSection() {
                       <Field label="Phone (optional)"><input value={f.phone} onChange={set('phone')} placeholder="+91 ..." autoComplete="tel" /></Field>
                       <Field label="What do you need?"><select value={f.subject} onChange={set('subject')}>{SUBJECTS.map((s) => <option key={s}>{s}</option>)}</select></Field>
                     </div>
-                    <Field label="Message" error={err.message}><textarea rows="5" value={f.message} onChange={set('message')} placeholder="Apna project ya sawal yahan likhiye..." /></Field>
+                    <Field label="Message" error={err.message}><textarea rows="5" value={f.message} onChange={set('message')} placeholder="Tell me about your project or question..." /></Field>
                     <input className="hp" tabIndex="-1" autoComplete="off" value={f.website} onChange={set('website')} aria-hidden="true" />
                     {serverErr && <div className="form-err">{serverErr}</div>}
                     <motion.button className="btn primary full" type="submit" disabled={state === 'sending'} whileTap={{ scale: 0.97 }}>

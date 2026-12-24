@@ -65,7 +65,7 @@ export default function ProjectsSection({ compact = true }) {
           <AnimatePresence mode="popLayout">{shown.map((p, i) => <ProjectCard key={p._id} p={p} index={i} />)}</AnimatePresence>
         </motion.div>
       )}
-      {!loading && items.length === 0 && <p className="muted center">Abhi koi project nahi hai. Admin panel se pehla project add karo.</p>}
+      {!loading && items.length === 0 && <p className="muted center">No projects yet. Please check back soon.</p>}
       {compact && items.length > 0 && (
         <Reveal className="center mt"><Link to="/projects" className="btn ghost">View all projects <Icon name="arrow" size={16} /></Link></Reveal>
       )}

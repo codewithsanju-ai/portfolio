@@ -124,7 +124,7 @@ function Skills({ skills }) {
       <div className="wrap">
         <Reveal className="sec-head">
           <div><div className="kicker"><span className="line" />TOOLBELT</div><h2>What I actually build with.</h2></div>
-          <p>Bars screen par aate hi apne level tak bharte hain.</p>
+          <p>The bars fill to my level as they scroll into view.</p>
         </Reveal>
         <div className="skill-grid">
           {Object.entries(groups).map(([g, list], gi) => (
@@ -156,7 +156,7 @@ function Journey({ items }) {
       <div className="wrap">
         <Reveal className="sec-head">
           <div><div className="kicker"><span className="line" />MY GROWTH</div><h2>From code to data to AI.</h2></div>
-          <p>Seekhne ka safar, ek stage se doosre tak.</p>
+          <p>How I learned, one stage at a time.</p>
         </Reveal>
         <div className="timeline" ref={ref}>
           <div className="tl-line"><motion.i style={{ height: h }} /></div>
@@ -188,7 +188,7 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="sec-head">
             <div><div className="kicker"><span className="line" />SELECTED WORK</div><h2>Projects that show the work.</h2></div>
-            <p>Excel dashboards, Python analysis aur web apps. Kisi par bhi click karo, poori detail milegi.</p>
+            <p>Excel dashboards, Python analysis and web apps. Click any project for the full details.</p>
           </Reveal>
           <ProjectsSection compact />
         </div>
